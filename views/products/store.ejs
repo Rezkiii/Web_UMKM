@@ -1,0 +1,276 @@
+<div class="min-h-screen bg-gray-50 py-8">
+    <div class="container mx-auto px-4">
+        <!-- Store Header -->
+        <div class="bg-white rounded-lg shadow-md mb-8 overflow-hidden">
+            <!-- Store Banner -->
+            <div class="bg-forest-gradient h-32 relative">
+                <div class="absolute inset-0 bg-black bg-opacity-20"></div>
+                <div class="absolute bottom-4 left-6 text-white">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                            <i class="fas fa-store text-2xl"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-bold"><%= umkm.nama_umkm %></h1>
+                            <p class="text-forest-200">UMKM Terdaftar</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Store Info -->
+            <div class="p-6">
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Store Stats -->
+                    <div class="md:col-span-2">
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div class="bg-gray-50 rounded-lg p-4">
+                                <div class="text-2xl font-bold text-forest-600"><%= products.length %></div>
+                                <div class="text-sm text-gray-600">Produk</div>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-4">
+                                <div class="text-2xl font-bold text-green-600"><%= products.filter(p => p.is_active).length %></div>
+                                <div class="text-sm text-gray-600">Aktif</div>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-4">
+                                <div class="text-2xl font-bold text-blue-600">
+                                    <%= products.reduce((sum, p) => sum + (p.is_active ? p.stok : 0), 0) %>
+                                </div>
+                                <div class="text-sm text-gray-600">Total Stok</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Info -->
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-map-marker-alt text-forest-600"></i>
+                            <div class="flex-1">
+                                <p class="text-sm text-gray-600">Alamat</p>
+                                <p class="text-sm font-medium text-gray-900"><%= umkm.alamat %></p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-phone text-forest-600"></i>
+                            <div class="flex-1">
+                                <p class="text-sm text-gray-600">Telepon</p>
+                                <a 
+                                    href="tel:<%= umkm.nomor_telepon %>" 
+                                    class="text-sm font-medium text-forest-600 hover:text-forest-700"
+                                >
+                                    <%= umkm.nomor_telepon %>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-envelope text-forest-600"></i>
+                            <div class="flex-1">
+                                <p class="text-sm text-gray-600">Email</p>
+                                <a 
+                                    href="mailto:<%= umkm.email %>" 
+                                    class="text-sm font-medium text-forest-600 hover:text-forest-700"
+                                >
+                                    <%= umkm.email %>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Actions -->
+        <div class="grid md:grid-cols-2 gap-4 mb-8">
+            <a 
+                href="https://wa.me/<%= umkm.nomor_telepon.replace(/\D/g, '').replace(/^0/, '62') %>?text=Halo,%20saya%20tertarik%20dengan%20produk%20dari%20<%= encodeURIComponent(umkm.nama_umkm) %>" 
+                target="_blank"
+                class="bg-green-600 text-white py-3 px-6 rounded-lg hover:bg-green-700 transition-colors flex items-center justify-center"
+            >
+                <i class="fab fa-whatsapp mr-2 text-lg"></i>
+                Hubungi via WhatsApp
+            </a>
+            
+            <a 
+                href="tel:<%= umkm.nomor_telepon %>"
+                class="border-2 border-forest-600 text-forest-600 py-3 px-6 rounded-lg hover:bg-forest-50 transition-colors flex items-center justify-center"
+            >
+                <i class="fas fa-phone mr-2"></i>
+                Telepon Langsung
+            </a>
+        </div>
+
+        <!-- Products Section -->
+        <div class="mb-8">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-gray-900">
+                    <i class="fas fa-boxes mr-2 text-forest-600"></i>
+                    Semua Produk (<%= products.length %>)
+                </h2>
+                
+                <!-- Filter Options -->
+                <div class="flex items-center space-x-4">
+                    <select id="sortFilter" class="px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-forest-500 focus:border-forest-500">
+                        <option value="newest">Terbaru</option>
+                        <option value="oldest">Terlama</option>
+                        <option value="price-low">Harga Terendah</option>
+                        <option value="price-high">Harga Tertinggi</option>
+                        <option value="name">Nama A-Z</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <% if (products.length > 0) { %>
+                <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <% products.forEach(product => { %>
+                        <div class="product-card bg-white rounded-lg shadow-md hover:shadow-forest hover-scale transition-all duration-300 overflow-hidden <%= product.is_active ? '' : 'opacity-60' %>"
+                             data-name="<%= product.nama_produk.toLowerCase() %>"
+                             data-price="<%= product.harga %>"
+                             data-date="<%= new Date(product.created_at).getTime() %>"
+                        >
+                            <div class="relative">
+                                <div class="w-full h-48 overflow-hidden bg-gray-100">
+                                    <img
+                                        src="/uploads/products/<%= product.foto_produk %>"
+                                        alt="<%= product.nama_produk %>"
+                                        class="w-full h-full object-cover object-center"
+                                        onerror="this.src='/images/placeholder-product.jpg'"
+                                    >
+                                </div>
+                                
+                                <!-- Status Badge -->
+                                <% if (!product.is_active) { %>
+                                    <div class="absolute top-2 right-2 bg-gray-800 bg-opacity-75 text-white px-2 py-1 rounded text-xs">
+                                        Nonaktif
+                                    </div>
+                                <% } else if (product.stok === 0) { %>
+                                    <div class="absolute top-2 right-2 bg-red-600 bg-opacity-90 text-white px-2 py-1 rounded text-xs">
+                                        Habis
+                                    </div>
+                                <% } else if (product.stok < 10) { %>
+                                    <div class="absolute top-2 right-2 bg-yellow-600 bg-opacity-90 text-white px-2 py-1 rounded text-xs">
+                                        Terbatas
+                                    </div>
+                                <% } %>
+                            </div>
+                            
+                            <div class="p-4">
+                                <h3 class="font-semibold text-gray-800 mb-2 line-clamp-2">
+                                    <%= product.nama_produk %>
+                                </h3>
+                                
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-lg font-bold text-forest-600">
+                                        Rp <%= new Intl.NumberFormat('id-ID').format(product.harga) %>
+                                    </span>
+                                    <span class="text-sm text-gray-500">
+                                        per <%= product.satuan %>
+                                    </span>
+                                </div>
+                                
+                                <div class="flex items-center justify-between text-xs text-gray-500 mb-3">
+                                    <span>
+                                        <i class="fas fa-box mr-1"></i>
+                                        Stok: <%= product.stok %>
+                                    </span>
+                                    <span>
+                                        <i class="fas fa-map-marker-alt mr-1"></i>
+                                        <%= product.dikirim_dari %>
+                                    </span>
+                                </div>
+                                
+                                <% if (product.is_active && product.stok > 0) { %>
+                                    <a 
+                                        href="/products/<%= product.id %>" 
+                                        class="block w-full bg-forest-600 text-white text-center py-2 rounded-lg hover:bg-forest-700 transition-colors"
+                                    >
+                                        <i class="fas fa-eye mr-1"></i>
+                                        Lihat Detail
+                                    </a>
+                                <% } else { %>
+                                    <button 
+                                        disabled
+                                        class="block w-full bg-gray-400 text-white text-center py-2 rounded-lg cursor-not-allowed"
+                                    >
+                                        <i class="fas fa-ban mr-1"></i>
+                                        <%= !product.is_active ? 'Nonaktif' : 'Stok Habis' %>
+                                    </button>
+                                <% } %>
+                            </div>
+                        </div>
+                    <% }); %>
+                </div>
+            <% } else { %>
+                <div class="text-center py-12">
+                    <div class="mx-auto h-24 w-24 bg-gray-100 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-box-open text-gray-400 text-3xl"></i>
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900 mb-2">Belum Ada Produk</h3>
+                    <p class="text-gray-500 max-w-sm mx-auto">
+                        Toko ini belum menambahkan produk. Kembali lagi nanti untuk melihat produk terbaru.
+                    </p>
+                    <div class="mt-6">
+                        <a 
+                            href="/" 
+                            class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg shadow-sm text-white bg-forest-600 hover:bg-forest-700 transition-colors"
+                        >
+                            <i class="fas fa-home mr-2"></i>
+                            Kembali ke Beranda
+                        </a>
+                    </div>
+                </div>
+            <% } %>
+        </div>
+
+        <!-- Back to Home -->
+        <div class="text-center">
+            <a 
+                href="/" 
+                class="inline-flex items-center px-6 py-3 border border-forest-600 text-forest-600 rounded-lg hover:bg-forest-50 transition-colors"
+            >
+                <i class="fas fa-arrow-left mr-2"></i>
+                Kembali ke Beranda
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Sort functionality
+    document.getElementById('sortFilter').addEventListener('change', function() {
+        const sortBy = this.value;
+        const grid = document.getElementById('productsGrid');
+        const cards = Array.from(grid.getElementsByClassName('product-card'));
+        
+        cards.sort((a, b) => {
+            switch(sortBy) {
+                case 'newest':
+                    return parseInt(b.dataset.date) - parseInt(a.dataset.date);
+                case 'oldest':
+                    return parseInt(a.dataset.date) - parseInt(b.dataset.date);
+                case 'price-low':
+                    return parseInt(a.dataset.price) - parseInt(b.dataset.price);
+                case 'price-high':
+                    return parseInt(b.dataset.price) - parseInt(a.dataset.price);
+                case 'name':
+                    return a.dataset.name.localeCompare(b.dataset.name);
+                default:
+                    return 0;
+            }
+        });
+        
+        // Re-append sorted cards
+        cards.forEach(card => grid.appendChild(card));
+    });
+</script>
+
+<style>
+    .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+</style>

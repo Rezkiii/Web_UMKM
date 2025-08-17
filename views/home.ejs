@@ -1,0 +1,213 @@
+<div class="bg-forest-gradient text-white">
+    <!-- Hero Section -->
+    <div class="container mx-auto px-4 py-16">
+        <div class="text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">
+                Platform Digital UMKM Maros
+            </h1>
+            <p class="text-xl md:text-2xl text-forest-200 mb-8 max-w-3xl mx-auto">
+                Temukan produk berkualitas dari UMKM terpercaya di Kabupaten Maros.
+                Dukung ekonomi lokal Maros dengan berbelanja langsung dari produsen.
+            </p>
+            
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <% if (!user) { %>
+                    <a href="/auth/register" class="bg-white text-forest-700 px-8 py-3 rounded-full font-semibold hover:bg-forest-50 transition-all duration-300 hover-scale">
+                        <i class="fas fa-store mr-2"></i>Daftarkan UMKM Anda
+                    </a>
+                <% } %>
+                <a href="#products" class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-forest-700 transition-all duration-300">
+                    <i class="fas fa-shopping-bag mr-2"></i>Lihat Produk
+                </a>
+            </div>
+        </div>
+        
+        <!-- Statistics -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16 text-center">
+            <div class="glass-effect rounded-lg p-6">
+                <i class="fas fa-store text-4xl mb-4"></i>
+                <h3 class="text-2xl font-bold mb-2"><%= stats?.totalUmkm || 0 %></h3>
+                <p class="text-forest-200">UMKM Terdaftar</p>
+            </div>
+            <div class="glass-effect rounded-lg p-6">
+                <i class="fas fa-box text-4xl mb-4"></i>
+                <h3 class="text-2xl font-bold mb-2"><%= stats?.totalProducts || 0 %></h3>
+                <p class="text-forest-200">Produk Tersedia</p>
+            </div>
+            <div class="glass-effect rounded-lg p-6">
+                <i class="fas fa-chart-line text-4xl mb-4"></i>
+                <h3 class="text-2xl font-bold mb-2"><%= stats?.totalStock || 0 %></h3>
+                <p class="text-forest-200">Total Stok</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">
+            Mengapa Memilih Platform Kami?
+        </h2>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="text-center group">
+                <div class="w-16 h-16 bg-forest-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-forest-200 transition-colors">
+                    <i class="fas fa-shield-alt text-forest-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2 text-gray-800">Produk Terverifikasi</h3>
+                <p class="text-gray-600">Semua UMKM telah melalui proses verifikasi ketat untuk memastikan kualitas produk</p>
+            </div>
+            
+            <div class="text-center group">
+                <div class="w-16 h-16 bg-forest-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-forest-200 transition-colors">
+                    <i class="fas fa-handshake text-forest-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2 text-gray-800">Langsung dari Produsen</h3>
+                <p class="text-gray-600">Beli langsung dari UMKM tanpa perantara, dapatkan harga terbaik</p>
+            </div>
+            
+            <div class="text-center group">
+                <div class="w-16 h-16 bg-forest-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-forest-200 transition-colors">
+                    <i class="fas fa-heart text-forest-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2 text-gray-800">Dukung Ekonomi Lokal</h3>
+                <p class="text-gray-600">Setiap pembelian Anda membantu mengembangkan UMKM Maros</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Products Section -->
+<div id="products" class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Produk UMKM Terbaru</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">
+                Jelajahi berbagai produk berkualitas dari UMKM di Kabupaten Maros
+            </p>
+        </div>
+
+        <% if (products && products.length > 0) { %>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <% products.forEach(product => { %>
+                    <div class="bg-white rounded-lg shadow-md hover:shadow-forest hover-scale transition-all duration-300 overflow-hidden">
+                        <div class="w-full h-48 overflow-hidden">
+                            <img
+                                src="/uploads/products/<%= product.foto_produk %>"
+                                alt="<%= product.nama_produk %>"
+                                class="w-full h-full object-cover object-center"
+                                onerror="this.src='/images/placeholder-product.jpg'"
+                            >
+                        </div>
+                        
+                        <div class="p-4">
+                            <h3 class="font-semibold text-gray-800 mb-1 line-clamp-2">
+                                <%= product.nama_produk %>
+                            </h3>
+                            
+                            <p class="text-sm text-gray-600 mb-2">
+                                <i class="fas fa-store mr-1"></i>
+                                <%= product.nama_umkm %>
+                            </p>
+                            
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-lg font-bold text-forest-600">
+                                    Rp <%= new Intl.NumberFormat('id-ID').format(product.harga) %>
+                                </span>
+                                <span class="text-sm text-gray-500">
+                                    per <%= product.satuan %>
+                                </span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between text-xs text-gray-500 mb-3">
+                                <span>
+                                    <i class="fas fa-box mr-1"></i>
+                                    Stok: <%= product.stok %>
+                                </span>
+                                <span>
+                                    <i class="fas fa-map-marker-alt mr-1"></i>
+                                    <%= product.dikirim_dari %>
+                                </span>
+                            </div>
+                            
+                            <a 
+                                href="/products/<%= product.id %>" 
+                                class="block w-full bg-forest-600 text-white text-center py-2 rounded-lg hover:bg-forest-700 transition-colors"
+                            >
+                                <i class="fas fa-eye mr-1"></i>
+                                Lihat Detail
+                            </a>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+            
+            <!-- View More Button -->
+            <div class="text-center mt-8">
+                <a 
+                    href="/products/search?q=" 
+                    class="inline-block bg-forest-600 text-white px-8 py-3 rounded-full hover:bg-forest-700 transition-colors"
+                >
+                    <i class="fas fa-plus mr-2"></i>
+                    Lihat Semua Produk
+                </a>
+            </div>
+        <% } else { %>
+            <div class="text-center py-12">
+                <i class="fas fa-box-open text-6xl text-gray-300 mb-4"></i>
+                <h3 class="text-xl font-semibold text-gray-600 mb-2">Belum Ada Produk</h3>
+                <p class="text-gray-500 mb-6">Produk UMKM akan segera hadir di platform ini</p>
+                <% if (!user) { %>
+                    <a 
+                        href="/auth/register" 
+                        class="inline-block bg-forest-600 text-white px-6 py-2 rounded-lg hover:bg-forest-700 transition-colors"
+                    >
+                        Daftarkan UMKM Anda
+                    </a>
+                <% } %>
+            </div>
+        <% } %>
+    </div>
+</div>
+
+<!-- Call to Action Section -->
+<div class="bg-forest-600 text-white py-16">
+    <div class="container mx-auto px-4 text-center">
+        <h2 class="text-3xl font-bold mb-4">
+            Bergabunglah dengan Komunitas UMKM
+        </h2>
+        <p class="text-xl text-forest-200 mb-8 max-w-2xl mx-auto">
+            Kembangkan bisnis UMKM Anda dan jangkau lebih banyak pelanggan di Kabupaten Maros melalui platform digital kami
+        </p>
+        
+        <% if (!user) { %>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a 
+                    href="/auth/register" 
+                    class="bg-white text-forest-700 px-8 py-3 rounded-full font-semibold hover:bg-forest-50 transition-all duration-300 hover-scale"
+                >
+                    <i class="fas fa-user-plus mr-2"></i>
+                    Daftar Sebagai UMKM
+                </a>
+                <a 
+                    href="/auth/login" 
+                    class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-forest-700 transition-all duration-300"
+                >
+                    <i class="fas fa-sign-in-alt mr-2"></i>
+                    Login
+                </a>
+            </div>
+        <% } %>
+    </div>
+</div>
+
+<style>
+    .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+</style>

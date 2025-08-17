@@ -1,0 +1,184 @@
+<div class="min-h-screen bg-gray-50 py-8">
+    <div class="container mx-auto px-4">
+        <!-- Search Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">
+                <i class="fas fa-search mr-3 text-forest-600"></i>
+                Hasil Pencarian
+            </h1>
+            <% if (searchTerm && searchTerm.trim()) { %>
+                <p class="text-gray-600">
+                    Menampilkan hasil untuk: "<strong><%= searchTerm %></strong>"
+                </p>
+                <p class="text-sm text-gray-500">
+                    Ditemukan <%= pagination.total %> produk
+                </p>
+            <% } else { %>
+                <p class="text-gray-600">Semua produk yang tersedia</p>
+            <% } %>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <form action="/products/search" method="GET" class="flex flex-col md:flex-row gap-4">
+                <div class="flex-1">
+                    <input 
+                        type="text" 
+                        name="q" 
+                        value="<%= searchTerm || '' %>"
+                        placeholder="Cari produk UMKM Maros..."
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-forest-500 focus:border-forest-500"
+                    >
+                </div>
+                <button 
+                    type="submit" 
+                    class="bg-forest-600 text-white px-6 py-3 rounded-lg hover:bg-forest-700 transition-colors"
+                >
+                    <i class="fas fa-search mr-2"></i>
+                    Cari Produk
+                </button>
+            </form>
+        </div>
+
+        <!-- Products Grid -->
+        <% if (products && products.length > 0) { %>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-8">
+                <% products.forEach(product => { %>
+                    <div class="bg-white rounded-lg shadow-md hover:shadow-forest hover-scale transition-all duration-300 overflow-hidden">
+                        <div class="w-full h-48 overflow-hidden bg-gray-100">
+                            <img
+                                src="/uploads/products/<%= product.foto_produk %>"
+                                alt="<%= product.nama_produk %>"
+                                class="w-full h-full object-cover object-center"
+                                onerror="this.src='/images/placeholder-product.jpg'"
+                            >
+                        </div>
+                        
+                        <div class="p-4">
+                            <h3 class="font-semibold text-gray-800 mb-1 line-clamp-2">
+                                <%= product.nama_produk %>
+                            </h3>
+                            
+                            <p class="text-sm text-gray-600 mb-2">
+                                <i class="fas fa-store mr-1"></i>
+                                <%= product.nama_umkm %>
+                            </p>
+                            
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-lg font-bold text-forest-600">
+                                    Rp <%= new Intl.NumberFormat('id-ID').format(product.harga) %>
+                                </span>
+                                <span class="text-sm text-gray-500">
+                                    per <%= product.satuan %>
+                                </span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between text-xs text-gray-500 mb-3">
+                                <span>
+                                    <i class="fas fa-box mr-1"></i>
+                                    Stok: <%= product.stok %>
+                                </span>
+                                <span>
+                                    <i class="fas fa-map-marker-alt mr-1"></i>
+                                    <%= product.umkm_alamat.substring(0, 15) %>...
+                                </span>
+                            </div>
+                            
+                            <a 
+                                href="/products/<%= product.id %>" 
+                                class="block w-full bg-forest-600 text-white text-center py-2 rounded-lg hover:bg-forest-700 transition-colors"
+                            >
+                                <i class="fas fa-eye mr-1"></i>
+                                Lihat Detail
+                            </a>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+
+            <!-- Pagination -->
+            <% if (pagination && pagination.totalPages > 1) { %>
+                <div class="flex justify-center items-center space-x-2">
+                    <% if (pagination.hasPrev) { %>
+                        <a 
+                            href="?q=<%= encodeURIComponent(searchTerm || '') %>&page=<%= pagination.currentPage - 1 %>" 
+                            class="px-3 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+                        >
+                            <i class="fas fa-chevron-left"></i>
+                        </a>
+                    <% } %>
+                    
+                    <% for (let i = Math.max(1, pagination.currentPage - 2); i <= Math.min(pagination.totalPages, pagination.currentPage + 2); i++) { %>
+                        <a 
+                            href="?q=<%= encodeURIComponent(searchTerm || '') %>&page=<%= i %>" 
+                            class="px-3 py-2 border <%= i === pagination.currentPage ? 'border-forest-600 bg-forest-600 text-white' : 'border-gray-300 hover:bg-gray-50' %> rounded-lg transition-colors"
+                        >
+                            <%= i %>
+                        </a>
+                    <% } %>
+                    
+                    <% if (pagination.hasNext) { %>
+                        <a 
+                            href="?q=<%= encodeURIComponent(searchTerm || '') %>&page=<%= pagination.currentPage + 1 %>" 
+                            class="px-3 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+                        >
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    <% } %>
+                </div>
+                
+                <div class="text-center mt-4 text-sm text-gray-600">
+                    Halaman <%= pagination.currentPage %> dari <%= pagination.totalPages %> 
+                    (<%= pagination.total %> produk)
+                </div>
+            <% } %>
+        <% } else { %>
+            <div class="text-center py-12">
+                <div class="mx-auto h-24 w-24 bg-gray-100 rounded-full flex items-center justify-center mb-4">
+                    <i class="fas fa-search text-gray-400 text-3xl"></i>
+                </div>
+                <h3 class="text-lg font-medium text-gray-900 mb-2">
+                    <% if (searchTerm && searchTerm.trim()) { %>
+                        Tidak ada produk yang ditemukan
+                    <% } else { %>
+                        Belum ada produk
+                    <% } %>
+                </h3>
+                <p class="text-gray-500 mb-6 max-w-sm mx-auto">
+                    <% if (searchTerm && searchTerm.trim()) { %>
+                        Coba gunakan kata kunci yang berbeda atau jelajahi kategori lain
+                    <% } else { %>
+                        Produk UMKM Maros akan segera hadir di platform ini
+                    <% } %>
+                </p>
+                <div class="space-x-3">
+                    <a 
+                        href="/" 
+                        class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg shadow-sm text-white bg-forest-600 hover:bg-forest-700 transition-colors"
+                    >
+                        <i class="fas fa-home mr-2"></i>
+                        Kembali ke Beranda
+                    </a>
+                    <% if (searchTerm && searchTerm.trim()) { %>
+                        <a 
+                            href="/products/search" 
+                            class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-lg shadow-sm text-gray-700 bg-white hover:bg-gray-50 transition-colors"
+                        >
+                            <i class="fas fa-search mr-2"></i>
+                            Lihat Semua Produk
+                        </a>
+                    <% } %>
+                </div>
+            </div>
+        <% } %>
+    </div>
+</div>
+
+<style>
+    .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+</style>

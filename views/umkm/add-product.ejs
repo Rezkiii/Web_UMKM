@@ -1,0 +1,314 @@
+<div class="min-h-screen bg-gray-50 py-8">
+    <div class="container mx-auto px-4 max-w-3xl">
+        <!-- Header -->
+        <div class="mb-8">
+            <nav class="text-sm text-gray-600 mb-2">
+                <a href="/umkm/dashboard" class="hover:text-forest-600">Dashboard</a>
+                <span class="mx-2">›</span>
+                <span>Tambah Produk</span>
+            </nav>
+            <h1 class="text-3xl font-bold text-gray-900">
+                <i class="fas fa-plus mr-3 text-forest-600"></i>
+                Tambah Produk Baru
+            </h1>
+            <p class="text-gray-600 mt-1">Lengkapi informasi produk untuk ditampilkan di platform</p>
+        </div>
+
+        <form action="/umkm/products/add" method="POST" enctype="multipart/form-data" class="bg-white shadow-lg rounded-lg p-8 space-y-6">
+            <!-- Product Basic Info -->
+            <div class="border-b border-gray-200 pb-6">
+                <h3 class="text-lg font-medium text-gray-900 mb-4">
+                    <i class="fas fa-info-circle mr-2 text-forest-600"></i>
+                    Informasi Dasar Produk
+                </h3>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label for="nama_produk" class="block text-sm font-medium text-gray-700 mb-1">
+                            Nama Produk *
+                        </label>
+                        <input 
+                            type="text" 
+                            id="nama_produk" 
+                            name="nama_produk" 
+                            required 
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-forest-500 focus:border-forest-500"
+                            placeholder="Masukkan nama produk yang menarik"
+                        >
+                        <p class="text-xs text-gray-500 mt-1">Gunakan nama yang jelas dan mudah dipahami</p>
+                    </div>
+
+                    <div>
+                        <label for="product_image" class="block text-sm font-medium text-gray-700 mb-1">
+                            Foto Produk *
+                        </label>
+                        <div class="relative">
+                            <input 
+                                type="file" 
+                                id="product_image" 
+                                name="product_image" 
+                                accept="image/*" 
+                                required 
+                                class="hidden"
+                                onchange="previewImage(this)"
+                            >
+                            <label 
+                                for="product_image" 
+                                class="flex flex-col items-center justify-center w-full h-64 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:border-forest-400 hover:bg-forest-50 transition-colors"
+                            >
+                                <div id="image-preview" class="hidden">
+                                    <img id="preview-img" class="max-h-60 rounded-lg" alt="Preview">
+                                </div>
+                                <div id="upload-placeholder" class="text-center">
+                                    <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-4"></i>
+                                    <p class="text-lg text-gray-600">
+                                        <span class="font-medium">Klik untuk upload foto</span> atau drag & drop
+                                    </p>
+                                    <p class="text-sm text-gray-500 mt-2">PNG, JPG, JPEG hingga 5MB</p>
+                                    <p class="text-xs text-gray-400 mt-1">Disarankan ukuran 500x500 pixel</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pricing and Specifications -->
+            <div class="border-b border-gray-200 pb-6">
+                <h3 class="text-lg font-medium text-gray-900 mb-4">
+                    <i class="fas fa-tags mr-2 text-forest-600"></i>
+                    Harga & Spesifikasi
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="harga" class="block text-sm font-medium text-gray-700 mb-1">
+                            Harga *
+                        </label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-2 text-gray-500">Rp</span>
+                            <input 
+                                type="number" 
+                                id="harga" 
+                                name="harga" 
+                                required 
+                                min="0"
+                                step="100"
+                                class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-forest-500 focus:border-forest-500"
+                                placeholder="0"
+                                oninput="formatPrice(this)"
+                            >
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="satuan" class="block text-sm font-medium text-gray-700 mb-1">
+                            Satuan *
+                        </label>
+                        <select 
+                            id="satuan" 
+                            name="satuan" 
+                            required
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-forest-500 focus:border-forest-500"
+                        >
+                            <option value="">Pilih satuan</option>
+                            <option value="pcs">Pcs (Piece)</option>
+                            <option value="kg">Kg (Kilogram)</option>
+                            <option value="gram">Gram</option>
+                            <option value="liter">Liter</option>
+                            <option value="ml">Ml (Mililiter)</option>
+                            <option value="pack">Pack</option>
+                            <option value="box">Box</option>
+                            <option value="unit">Unit</option>
+                            <option value="set">Set</option>
+                            <option value="pasang">Pasang</option>
+                            <option value="lusin">Lusin</option>
+                            <option value="meter">Meter</option>
+                            <option value="cm">Cm (Centimeter)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                    <div>
+                        <label for="stok" class="block text-sm font-medium text-gray-700 mb-1">
+                            Jumlah Stok *
+                        </label>
+                        <input 
+                            type="number" 
+                            id="stok" 
+                            name="stok" 
+                            required 
+                            min="0"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-forest-500 focus:border-forest-500"
+                            placeholder="Jumlah stok tersedia"
+                        >
+                        <p class="text-xs text-gray-500 mt-1">Jumlah produk yang tersedia untuk dijual</p>
+                    </div>
+                    
+                    <div>
+                        <label for="dikirim_dari" class="block text-sm font-medium text-gray-700 mb-1">
+                            Dikirim dari *
+                        </label>
+                        <input 
+                            type="text" 
+                            id="dikirim_dari" 
+                            name="dikirim_dari" 
+                            required 
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-forest-500 focus:border-forest-500"
+                            placeholder="Kota, Provinsi"
+                        >
+                        <p class="text-xs text-gray-500 mt-1">Lokasi pengiriman produk</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Description -->
+            <div>
+                <h3 class="text-lg font-medium text-gray-900 mb-4">
+                    <i class="fas fa-align-left mr-2 text-forest-600"></i>
+                    Deskripsi Produk
+                </h3>
+                
+                <div>
+                    <label for="deskripsi" class="block text-sm font-medium text-gray-700 mb-1">
+                        Deskripsi Lengkap *
+                    </label>
+                    <textarea 
+                        id="deskripsi" 
+                        name="deskripsi" 
+                        required 
+                        rows="6"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-forest-500 focus:border-forest-500"
+                        placeholder="Jelaskan produk Anda secara detail..."
+                    ></textarea>
+                    <div class="flex justify-between items-center mt-1">
+                        <p class="text-xs text-gray-500">
+                            Jelaskan keunggulan, bahan, cara penggunaan, dan informasi penting lainnya
+                        </p>
+                        <span id="char-count" class="text-xs text-gray-400">0 karakter</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="border-t border-gray-200 pt-6">
+                <div class="flex flex-col sm:flex-row gap-3 justify-end">
+                    <a 
+                        href="/umkm/dashboard" 
+                        class="w-full sm:w-auto px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors text-center"
+                    >
+                        <i class="fas fa-times mr-2"></i>
+                        Batal
+                    </a>
+                    <button 
+                        type="submit" 
+                        class="w-full sm:w-auto px-6 py-2 bg-forest-600 text-white rounded-lg hover:bg-forest-700 transition-colors"
+                        id="submit-btn"
+                    >
+                        <i class="fas fa-save mr-2"></i>
+                        Simpan Produk
+                    </button>
+                </div>
+            </div>
+
+            <!-- Help Tips -->
+            <div class="bg-blue-50 rounded-lg p-4">
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-lightbulb text-blue-400"></i>
+                    </div>
+                    <div class="ml-3">
+                        <h4 class="text-sm font-medium text-blue-800">Tips Membuat Produk Menarik</h4>
+                        <div class="mt-2 text-sm text-blue-700">
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>Gunakan foto produk yang jelas dan menarik</li>
+                                <li>Buat nama produk yang mudah dicari dan diingat</li>
+                                <li>Tulis deskripsi yang informatif dan lengkap</li>
+                                <li>Tentukan harga yang kompetitif</li>
+                                <li>Pastikan stok selalu terupdate</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function previewImage(input) {
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                document.getElementById('preview-img').src = e.target.result;
+                document.getElementById('image-preview').classList.remove('hidden');
+                document.getElementById('upload-placeholder').classList.add('hidden');
+            }
+            
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    function formatPrice(input) {
+        // Remove non-digits
+        let value = input.value.replace(/\D/g, '');
+        
+        // Format with thousands separator
+        if (value) {
+            value = parseInt(value).toLocaleString('id-ID');
+            // Remove the currency symbol that might be added
+            value = value.replace(/[^\d]/g, '');
+        }
+        
+        input.value = value;
+    }
+
+    // Character counter for description
+    document.getElementById('deskripsi').addEventListener('input', function() {
+        const count = this.value.length;
+        document.getElementById('char-count').textContent = count + ' karakter';
+        
+        if (count < 50) {
+            document.getElementById('char-count').className = 'text-xs text-red-400';
+        } else if (count < 100) {
+            document.getElementById('char-count').className = 'text-xs text-yellow-400';
+        } else {
+            document.getElementById('char-count').className = 'text-xs text-green-400';
+        }
+    });
+
+    // Form validation
+    document.querySelector('form').addEventListener('submit', function(e) {
+        const submitBtn = document.getElementById('submit-btn');
+        const imageInput = document.getElementById('product_image');
+        const descriptionInput = document.getElementById('deskripsi');
+        
+        // Check image file
+        if (!imageInput.files || imageInput.files.length === 0) {
+            e.preventDefault();
+            alert('Mohon upload foto produk!');
+            return false;
+        }
+        
+        // Check image size
+        if (imageInput.files[0].size > 5 * 1024 * 1024) {
+            e.preventDefault();
+            alert('Ukuran foto maksimal 5MB!');
+            return false;
+        }
+        
+        // Check description length
+        if (descriptionInput.value.length < 20) {
+            e.preventDefault();
+            alert('Deskripsi produk minimal 20 karakter!');
+            descriptionInput.focus();
+            return false;
+        }
+        
+        // Show loading state
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Menyimpan...';
+    });
+</script>
